@@ -7,6 +7,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 
 const usersRoutes = require("./routes/users-routes");
+const restaurantsRoutes = require("./routes/restaurants-routes");
 const HttpError = require("./models/http-error");
 
 const app = express();
@@ -28,6 +29,9 @@ app.use(
 );
 
 app.use("/uploads/images", express.static(path.join("uploads", "images")));
+
+app.use("/api/users", usersRoutes);
+app.use("/api/restaurants", restaurantsRoutes);
 
 app.use((req, res, next) => {
     return next(new HttpError("Could not find this route.", 404));
