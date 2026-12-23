@@ -16,7 +16,7 @@ const userSchema = new Schema(
         // before allowing actions that require the "owner" role.
         role: {
             type: String,
-            emu: ["user", "owner"],
+            enum: ["user", "owner"],
             default: "user",
         },
         // Store the IDs of restaurants the user has marked as favorites.

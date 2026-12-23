@@ -1,5 +1,8 @@
+const fs = require("fs");
 const multer = require("multer");
 const { v4: uuid } = require("uuid");
+
+fs.mkdirSync("uploads/images", { recursive: true });
 
 const MIME_TYPE_MAP = {
     "image/png": "png",
@@ -23,6 +26,7 @@ const fileUpload = multer({
     fileFilter: (req, file, cb) => {
         const isValid = !!MIME_TYPE_MAP[file.mimetype];
         const error = isValid ? null : new Error("Invalid Mime Type!");
+        cb(error, isValid);
     },
 });
 

@@ -19,7 +19,7 @@ app.use(express.json());
 app.use(
     cors({
         origin: "*",
-        method: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allowedHeaders: [
             "Origin",
             "X-Requested-With",
@@ -32,9 +32,14 @@ app.use(
 
 app.use("/uploads/images", express.static(path.join("uploads", "images")));
 
+app.use((req, res, next) => {
+  console.log("Incoming:", req.method, req.url);
+  next();
+});
+
 app.use("/api/users", usersRoutes);
 app.use("/api/restaurants", restaurantsRoutes);
-app.use("api/menu", menuRoutes);
+app.use("/api/menu", menuRoutes);
 app.use("/api/reviews", reviewsRoutes);
 
 app.use((req, res, next) => {
